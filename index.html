@@ -35,6 +35,7 @@ body{word-break:keep-all;overflow-wrap:break-word;background:#fff;font-family:va
 .hero .main{flex:999 1 520px;min-width:0}
 .hero h1{font-size:clamp(34px,5.2vw,64px);font-weight:700;letter-spacing:-.025em;line-height:1.14;color:var(--c-primary);white-space:pre-line}
 .hero .lead{margin-top:24px;font-size:18px;line-height:1.7;color:var(--c-sub);max-width:46ch}
+.hero .bring{margin-top:20px;padding-left:12px;border-left:3px solid var(--c-primary);font-size:15px;line-height:1.6;color:var(--c-sub);max-width:48ch}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:36px}
 .cta{display:inline-block;background:var(--c-primary);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:14px 30px;border:0;cursor:pointer}
 .cta:hover{background:#003462}
@@ -42,7 +43,7 @@ body{word-break:keep-all;overflow-wrap:break-word;background:#fff;font-family:va
 .sub-link:hover{color:var(--c-primary);border-color:var(--c-primary)}
 .facts{flex:1 1 340px;border-top:3px solid var(--c-primary)}
 .facts div{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--c-line)}
-.facts dt{flex:0 0 96px;font-size:15px;font-weight:700;color:var(--c-primary)}
+.facts dt{flex:0 0 112px;font-size:15px;font-weight:700;color:var(--c-primary)}
 .facts dd{font-size:16px}
 
 .band{padding:64px 0;scroll-margin-top:16px}
@@ -300,6 +301,7 @@ body{background:var(--dg-bg)}
         <button class="cta" type="button" data-go="sec-today" data-t="cta"></button>
         <button class="sub-link" type="button" data-go="sec-mat" data-t="cta2"></button>
       </div>
+      <p class="bring" data-t="bring"></p>
     </div>
     <dl class="facts" id="facts"></dl>
   </div>
@@ -361,8 +363,8 @@ var ORG={ko:"",es:""};
 var T={
  ko:{eyebrow:"한-콜롬비아 디지털정부 협력센터(DGCC)",brand:"AIㆍ디지털정부 역량강화 교육",title2:"AIㆍ디지털정부\n역량강화 교육",
   lead:"콜롬비아 디지털정부 유관 공무원의 AIㆍ디지털정부 정책 개발과 사업 추진 역량 강화를 위한 3일 과정입니다. 한국 디지털정부ㆍAI 경험과 진단ㆍ설계 결과를 교육 내용으로 연결하여 적용 방향을 제시합니다.",
-  cta:"일정 보기",top:"맨 위로",menu:"메뉴",cta2:"교재 내려받기",n1:"일정",n3:"참가 안내",n4:"문의",n5:"만족도 조사",n6:"교재",n7:"일자별 교육",td_h2:"일자별 교육",td_all:"전체 일정",td_today:"오늘",td_btn:["1일차 12. 9.(수)","2일차 12. 10.(목)","3일차 12. 11.(금)"],td_sv:"만족도 조사 바로가기",td_svh:"만족도 조사",td_qr:"QR 코드 보기",sv_scan:"휴대전화 카메라로 스캔",td_time:["응답 시간 16:30 – 17:00","응답 시간 16:30 – 17:00","응답 시간 11:45 – 12:15"],td_dl:"교재 내려받기",td_date:["12. 9.","12. 10.","12. 11."],td_mat:"교재",td_month:"2026년 12월",td_must:"제출해야 출석이 인정됩니다.",td_svat:["16:30 – 17:00","16:30 – 17:00","11:45 – 12:15"],td_chips:[[["강의","09:10 – 16:30"]],[["강의","09:00 – 16:30"]],[["강의","09:00 – 11:45"],["완료보고","13:30 – 17:00"]]],
-  fx:[["기간","2026.12.9~12.11 (3일)"],["시간","매일 08:30 시작"],["장소","Hotel Grand Park (Carrera 5 #23-34, Bogotá)"],["대상","디지털정부 유관 공무원 50명 내외"],["언어","스페인어 순차 통역"]],
+  cta:"일정 보기",top:"맨 위로",menu:"메뉴",cta2:"교재 내려받기",bring:"교재 열람과 실습, 만족도 조사 참여를 위해 노트북 또는 태블릿 지참을 권장합니다.",n1:"일정",n3:"참가 안내",n4:"문의",n5:"만족도 조사",n6:"교재",n7:"일자별 교육",td_h2:"일자별 교육",td_all:"전체 일정",td_today:"오늘",td_btn:["1일차 12. 9.(수)","2일차 12. 10.(목)","3일차 12. 11.(금)"],td_sv:"만족도 조사 바로가기",td_svh:"만족도 조사",td_qr:"QR 코드 보기",sv_scan:"휴대전화 카메라로 스캔",td_time:["응답 시간 16:30 – 17:00","응답 시간 16:30 – 17:00","응답 시간 11:45 – 12:15"],td_dl:"교재 내려받기",td_date:["12. 9.","12. 10.","12. 11."],td_mat:"교재",td_month:"2026년 12월",td_must:"제출해야 출석이 인정됩니다.",td_svat:["16:30 – 17:00","16:30 – 17:00","11:45 – 12:15"],td_chips:[[["강의","09:10 – 16:30"]],[["강의","09:00 – 16:30"]],[["강의","09:00 – 11:45"],["완료보고","13:30 – 17:00"]]],
+  fx:[["기간","2026.12.9~12.11 (3일)"],["시간","매일 08:30 시작"],["장소","Hotel Grand Park (Carrera 5 #23-34, Bogotá)"],["대상","디지털정부 유관 공무원 50명 내외"],["언어","스페인어 순차 통역"],["장비 지참 권고","노트북 또는 태블릿"]],
   h_tt:"교육 일정과 강의 내용",gov:"1일차는 MinTIC과 DGCC 개회 인사로 시작합니다. 1일차와 2일차는 하루 강의 2개, 3일차는 오전 강의 뒤 종합 만족도 조사 및 수료식과 완료보고가 이어집니다. 한국어 강의에 스페인어 순차통역이 동반됩니다.",
   days:[["9","1일차, 수요일"],["10","2일차, 목요일"],["11","3일차, 금요일"]],
   am:"오전",pm:"오후",lunch:"중식(Catering)",open:"개회 인사 (MinTICㆍDGCC, 각 5분)",brk:"휴식",reg:["등록ㆍ오리엔테이션","등록","등록"],end:["일일 만족도 조사","일일 만족도 조사",""],
@@ -376,8 +378,8 @@ var T={
   projL:"사업명",foot:"콜롬비아 AI 기반 디지털정부 인프라ㆍ서비스 및 거버넌스 개선 전략 수립"},
  es:{eyebrow:"Centro de Cooperación en Gobierno Digital Corea-Colombia (DGCC)",brand:"Capacitación en IA y gobierno digital",title2:"Capacitación en IA\ny gobierno digital",
   lead:"Curso de 3 días para fortalecer las capacidades de los servidores públicos colombianos que trabajan en gobierno digital para formular políticas y llevar a cabo proyectos de inteligencia artificial (IA) y gobierno digital. Incorpora la experiencia de Corea en gobierno digital e IA y los resultados del diagnóstico y del diseño, con orientaciones para su aplicación.",
-  cta:"Ver el programa",top:"Inicio",menu:"Menú",cta2:"Descargar el material didáctico",n1:"Programa",n3:"Información",n4:"Contacto",n5:"Encuesta",n6:"Material",n7:"Programa por día",td_h2:"Programa por día",td_all:"Programa completo",td_today:"Hoy",td_btn:["Día 1 (09/12)","Día 2 (10/12)","Día 3 (11/12)"],td_sv:"Abrir la encuesta",td_svh:"Encuesta de satisfacción",td_qr:"Ver el código QR",sv_scan:"Escanee con la cámara del celular",td_time:["Horario de respuesta: 16:30 – 17:00","Horario de respuesta: 16:30 – 17:00","Horario de respuesta: 11:45 – 12:15"],td_dl:"Descargar el material didáctico",td_date:["09/12/2026","10/12/2026","11/12/2026"],td_mat:"Material didáctico",td_month:"Diciembre de 2026",td_must:"La asistencia se reconoce una vez enviada la encuesta.",td_svat:["16:30 – 17:00","16:30 – 17:00","11:45 – 12:15"],td_chips:[[["Sesiones","09:10 – 16:30"]],[["Sesiones","09:00 – 16:30"]],[["Sesión","09:00 – 11:45"],["Reunión final","13:30 – 17:00"]]],
-  fx:[["Fechas","Del 9 al 11 de diciembre de 2026 (3 días)"],["Horario","Todos los días desde las 08:30"],["Lugar","Hotel Grand Park, Carrera 5 #23-34, Bogotá"],["Participantes","Unos 50 servidores públicos vinculados al gobierno digital"],["Idioma","Interpretación consecutiva al español"]],
+  cta:"Ver el programa",top:"Inicio",menu:"Menú",cta2:"Descargar el material didáctico",bring:"Se recomienda llevar computador portátil o tableta para consultar el material didáctico, realizar los ejercicios y responder la encuesta.",n1:"Programa",n3:"Información",n4:"Contacto",n5:"Encuesta",n6:"Material",n7:"Programa por día",td_h2:"Programa por día",td_all:"Programa completo",td_today:"Hoy",td_btn:["Día 1 (09/12)","Día 2 (10/12)","Día 3 (11/12)"],td_sv:"Abrir la encuesta",td_svh:"Encuesta de satisfacción",td_qr:"Ver el código QR",sv_scan:"Escanee con la cámara del celular",td_time:["Horario de respuesta: 16:30 – 17:00","Horario de respuesta: 16:30 – 17:00","Horario de respuesta: 11:45 – 12:15"],td_dl:"Descargar el material didáctico",td_date:["09/12/2026","10/12/2026","11/12/2026"],td_mat:"Material didáctico",td_month:"Diciembre de 2026",td_must:"La asistencia se reconoce una vez enviada la encuesta.",td_svat:["16:30 – 17:00","16:30 – 17:00","11:45 – 12:15"],td_chips:[[["Sesiones","09:10 – 16:30"]],[["Sesiones","09:00 – 16:30"]],[["Sesión","09:00 – 11:45"],["Reunión final","13:30 – 17:00"]]],
+  fx:[["Fechas","Del 9 al 11 de diciembre de 2026 (3 días)"],["Horario","Todos los días desde las 08:30"],["Lugar","Hotel Grand Park, Carrera 5 #23-34, Bogotá"],["Participantes","Unos 50 servidores públicos vinculados al gobierno digital"],["Idioma","Interpretación consecutiva al español"],["Qué llevar","Computador portátil o tableta (recomendado)"]],
   h_tt:"Programa y contenido de las sesiones",gov:"El día 1 comienza con las palabras de apertura del MinTIC y de DGCC. Los días 1 y 2 incluyen 2 sesiones por día. El día 3 incluye una sesión en la mañana, seguida de la encuesta general de satisfacción y entrega de certificados de participación, y de la reunión final del proyecto. Las sesiones en coreano tendrán interpretación consecutiva al español.",
   days:[["9","Día 1, miércoles"],["10","Día 2, jueves"],["11","Día 3, viernes"]],
   am:"Mañana",pm:"Tarde",lunch:"Almuerzo con servicio de catering",open:"Palabras de apertura (MinTIC y DGCC, 5 min cada uno)",brk:"Pausa",reg:["Registro y orientación","Registro","Registro"],end:["Encuesta diaria de satisfacción","Encuesta diaria de satisfacción",""],
