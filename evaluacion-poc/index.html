@@ -283,7 +283,7 @@ const C=[
 ];
 const N=C.length,K=7,S=C.map(()=>Array(K).fill(null));
 const KEY='dgcc_poc2027_mintic_v2';
-const ENDPOINT='%%ENDPOINT%%';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwitmaAS6uZAz9QN-76F-beFKQpmDcFhuuEmo-g-IbmG_ZCcuVBu5d_0SFcRAG1a6QxbQ/exec';
 const rid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12));
 let SESSION='',ID='';
 try{SESSION=localStorage.getItem('dgcc_poc2027_session')||'';if(!SESSION){SESSION=rid();localStorage.setItem('dgcc_poc2027_session',SESSION)}ID=localStorage.getItem('dgcc_poc2027_id')||''}catch(e){SESSION=SESSION||rid()}
