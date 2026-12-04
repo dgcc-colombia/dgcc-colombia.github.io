@@ -365,9 +365,14 @@ $('save').addEventListener('click',async()=>{
   if(!S.some(r=>r.some(v=>v!==null))){setStat(t.saveempty);return}
   b.disabled=true;b.textContent=t.saving;$('save2').disabled=true;$('save2').textContent=t.saving;
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:ID,session:SESSION,lang:L,scores:S})});
-    const j=await r.json();
-    if(!j.ok)throw new Error(j.error||'error');
+    let j=null;
+    for(let n=0;n<4;n++){
+      const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:ID,session:SESSION,lang:L,scores:S})});
+      j=await r.json();
+      if(j.ok||j.error!=='dup')break;
+      ID=newId();$('idshow').textContent=ID;
+    }
+    if(!j||!j.ok)throw new Error((j&&j.error)||'error');
     dirty=false;lastStat=j.n;
   }catch(e){lastStat='err'}
   b.disabled=false;b.textContent=T[L].save;$('save2').disabled=false;$('save2').textContent=T[L].save;showStat();
