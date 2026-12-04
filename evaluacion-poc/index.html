@@ -218,40 +218,40 @@ tr.lead td.case{background:var(--c-yellow-soft);box-shadow:inset 4px 0 0 var(--c
 const T={
 ko:{brand:"한-콜롬비아 디지털정부협력센터(DGCC) 검증 워크숍",eyebrow:"검증 워크숍 · 2026년 12월 4일 · 세션 2 서비스 및 민원 절차",
 h1:"후보 최종 등급과 실증 후보 확정",
-lead:"AI 적용 후보 11개를 공통 7기준으로 평가해 주십시오. 합계가 높은 후보를 우선 검토하며, 2차년도(2027) 실증 대상은 등급과 발주기관 협의 결과를 함께 반영해 선정합니다.",
-facts:[["평가 대상","AI 적용 후보 11개"],["평가 기준","공통 7기준"],["척도","기준별 0~2점, 만점 14점"],["결정","MinTIC"]],
+lead:"워크숍에서 동의 여부와 우선순위를 확인해 2차년도 실증 대상을 선정합니다. 실증 대상은 등급과 발주기관 협의 결과를 함께 반영해 선정합니다.",
+facts:[["평가 대상","AI 적용 후보 11개"],["평가 기준","공통 7기준"],["척도","기준별 0~2점"]],
 h2:"기준별 평가",gov:"노란 테두리는 수행팀 평가(수정 불가), 파란 칸은 MinTIC 선택입니다. MinTIC 점수는 칸마다 0, 1, 2 중 하나를 누르고, 같은 숫자를 다시 누르면 지워집니다.",
 scale:[["0","낮음 · 미충족"],["1","부분 충족"],["2","높음 · 충족"]],refl:"수행팀 사전 평가(안) · 수정 불가",
 vboth:"함께 보기",vpre:"수행팀 평가",vmin:"MinTIC 평가",mtl:"MinTIC 선택",saved:"이 브라우저에 자동 저장됨",totpr:"수행팀",totmn:"MinTIC",clear:"모두 지우기",print:"인쇄 · PDF",dlx:"엑셀(CSV) 내려받기",dlj:"JSON 내려받기",dlok:"내려받았습니다.",dlno:"내려받지 못했습니다. 인쇄 · PDF를 이용해 주십시오.",dlempty:"아직 평가한 칸이 없습니다.",confirm:"한 번 더 누르면 모두 지워집니다.",
 prog:(a,b)=>`${b}칸 중 ${a}칸 평가`,cardh:"AI 적용 후보 최종 평가 (공통 7기준, 기준별 0~2점)",
 hdr:["AI 적용 후보","시민가치","업무 디지털화","데이터","연계","AI 적용성","운영","통제 가능성","합계"],refw:"사전",
 asp:["업무","서비스"],
-leg:[["시민가치","시민에게 주는 가치"],["업무 디지털화","현재 업무의 디지털화 수준"],["데이터","필요한 데이터의 확보 여건"],["연계","PDI·인증·업무시스템 연계 여건"],["AI 적용성","업무가 AI에 적합한 정도"],["운영","서비스를 운영·유지할 역량"],["통제 가능성","사람이 통제하고 최종 판단할 수 있는 정도"],["DID","증명서 발급·서류 감축은 DID(분산 신원) 기반 정비가 먼저 필요"]],
+leg:[["※","점수는 수행팀 사전 평가(안), 증명서 발급ㆍ서류 감축은 DID(분산 신원) 기반 정비 선행"]],
 projL:"사업명",foot:"콜롬비아 AI 기반 디지털정부 인프라ㆍ서비스 및 거버넌스 개선 전략 수립"},
 es:{brand:"Taller de validación · Centro de Cooperación en Gobierno Digital Corea-Colombia (DGCC)",eyebrow:"Taller de validación · 4 de diciembre de 2026 · Sesión 2: Servicios y trámites",
 h1:"Clasificación final y caso de uso de la PoC",
-lead:"Califique los 11 casos de uso candidatos con los 7 criterios comunes. Los casos con mayor puntaje total se consideran en primer lugar; el caso de uso de la PoC del segundo año (2027) se selecciona según la categoría y lo acordado con la entidad contratante.",
-facts:[["Evaluación","11 casos de uso candidatos"],["Criterios","7 criterios comunes"],["Escala","0 a 2 por criterio, máximo 14"],["Decide","MinTIC"]],
+lead:"En el taller se confirma si hay acuerdo y el orden de prioridad para elegir el caso de uso de la PoC del segundo año. El caso de uso de la PoC se selecciona según la categoría y lo acordado con la entidad contratante.",
+facts:[["Evaluación","11 casos de uso candidatos"],["Criterios","7 criterios comunes"],["Escala","De 0 a 2 puntos por criterio"]],
 h2:"Calificación por criterio",gov:"El borde amarillo es la evaluación del equipo consultor (no editable); el relleno azul es la selección del MinTIC. Para calificar, pulse 0, 1 o 2 en cada celda; si vuelve a pulsar el mismo número, se borra.",
 scale:[["0","Bajo · no cumple"],["1","Cumple parcialmente"],["2","Alto · cumple"]],refl:"Evaluación previa del equipo consultor · no editable",
 vboth:"Ver ambas",vpre:"Equipo consultor",vmin:"MinTIC",mtl:"Selección del MinTIC",saved:"Guardado automáticamente en este navegador",totpr:"Equipo consultor",totmn:"MinTIC",clear:"Borrar todo",print:"Imprimir · PDF",dlx:"Descargar Excel (CSV)",dlj:"Descargar JSON",dlok:"Archivo descargado.",dlno:"No se pudo descargar. Use Imprimir · PDF.",dlempty:"Aún no hay celdas calificadas.",confirm:"Pulse de nuevo para borrar todo.",
 prog:(a,b)=>`${a} de ${b} celdas calificadas`,cardh:"Evaluación final de los candidatos de IA (7 criterios comunes; de 0 a 2 puntos por criterio)",
 hdr:["Caso de uso candidato","Valor público","Digital","Datos","Integración","Idoneidad","Operación","Supervisión","Total"],refw:"previa",
 asp:["Gestión","Servicio"],
-leg:[["Valor público","beneficio para la ciudadanía"],["Digital","grado de digitalización del proceso actual"],["Datos","disponibilidad de los datos necesarios"],["Integración","conexión con PDI, autenticación y sistemas de las entidades"],["Idoneidad","qué tan adecuada es la tarea para la IA"],["Operación","capacidad de operar y mantener el servicio"],["Supervisión","posibilidad de supervisión humana y decisión final"],["DID","la emisión de certificados y la reducción de documentos requieren antes la identidad descentralizada"]],
+leg:[["※","Puntajes: evaluación previa (propuesta) del equipo consultor; la emisión de certificados y la reducción de documentos requieren antes la identidad descentralizada (DID)"]],
 projL:"Proyecto",foot:"Estrategia para la mejora de la infraestructura, los servicios y la gobernanza del gobierno digital basado en IA en Colombia"}};
 const C=[
  [0,["PQRSD 민원 자동 분류ㆍ담당 배정","Clasificación y asignación automática de PQRSD"],[2,2,2,2,2,2,2],null],
  [0,["PQRSD 답변 초안ㆍ유사 사례 검색","Borrador de respuesta y búsqueda de casos similares de PQRSD"],[2,2,2,2,2,2,2],null],
  [1,["GOV.CO 대화형 안내ㆍ상담","Orientación y atención conversacional en GOV.CO"],[2,2,2,2,2,1,2],null],
- [1,["AIㆍGIS 맞춤형 서비스 이용ㆍ신청 지원","Apoyo personalizado al uso y a la solicitud de servicios con IA y SIG"],[2,1,2,1,2,1,2],["2026 PoC 진행 중","PoC 2026 en curso"]],
+ [1,["AIㆍGIS 맞춤형 서비스 이용ㆍ신청 지원","Apoyo personalizado al uso y a la solicitud de servicios con IA y SIG"],[2,1,2,1,2,1,2],["PoC 진행","PoC en curso"]],
  [0,["PDI(X-Road) 연계 지원","Apoyo a la vinculación a la PDI (X-Road)"],[1,2,1,1,2,1,2],null],
  [0,["시민 참여 의견 분석ㆍ요약","Análisis y resumen de opiniones de participación ciudadana"],[1,1,1,2,2,1,2],null],
  [1,["민원 처리 상태 자동 안내","Información automática del estado del trámite"],[2,1,1,0,1,1,2],null],
  [1,["시민디지털폴더 맞춤 알림ㆍ혜택 안내","Notificaciones personalizadas y orientación sobre beneficios en la Carpeta Ciudadana Digital"],[2,1,1,0,1,1,1],null],
  [1,["대화형 증명서 발급ㆍ조회 (DID 선행)","Emisión y consulta conversacional de certificados (requiere DID)"],[2,1,1,0,1,1,1],null],
  [0,["제출 서류 감축ㆍ인식 검증 지원 (DID 선행)","Reducción de documentos y apoyo a su reconocimiento y verificación (requiere DID)"],[1,1,0,0,2,1,1],null],
- [0,["건축물 변화분석ㆍPDI 행정정보 검증","Análisis de cambios en edificaciones y verificación con información de la PDI"],[1,1,0,0,2,0,1],["수행팀 추가 제안","Propuesta adicional del equipo consultor"]]
+ [0,["건축물 변화분석ㆍPDI 행정정보 검증","Análisis de cambios en edificaciones y verificación con información de la PDI"],[1,1,0,0,2,0,1],null]
 ];
 const N=C.length,K=7,S=C.map(()=>Array(K).fill(null));
 const KEY='dgcc_poc2027_mintic_v1';
@@ -285,8 +285,8 @@ function render(){
   $('dlx').hidden=$('dlj').hidden=L!=='ko';
   $('olink').hidden=L!=='ko';
   $('facts').innerHTML=t.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-  $('scale').innerHTML=t.scale.map(([a,b])=>`<span><b>${a}</b>${esc(b)}</span>`).join('')+`<span class="ref"><i></i>${esc(t.refl)}</span><span class="mt"><i></i>${esc(t.mtl)}</span>`;
-  $('legend').innerHTML=t.leg.map(([a,b],j)=>`<div><h3${L==='es'?` title="${esc(T.ko.leg[j][0])}" data-tip`:''}>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('');
+  $('scale').innerHTML=`<span class="ref"><i></i>${esc(t.refl)}</span><span class="mt"><i></i>${esc(t.mtl)}</span>`;
+  $('legend').innerHTML=t.leg.map(([a,b],j)=>`<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('');
   $('msg').textContent='';
   table();
 }
