@@ -85,10 +85,11 @@ th:nth-child(n+9),td:nth-child(n+9){background:#fff}
 th{border-bottom:2px solid #AEBBCB}
 th.mn,td.tot.mn{border-left:1px dashed var(--dg-line)}
 th.pr,td.tot.pr{border-left:3px solid var(--c-primary)}
-td.case{text-align:left;padding-left:18px;font-weight:700;font-size:15px;line-height:1.35;min-width:210px;max-width:280px;position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 0 var(--dg-line)}
+td.case{text-align:left;padding-left:18px;font-weight:700;font-size:15px;line-height:1.35;min-width:250px;max-width:300px;vertical-align:top;position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 0 var(--dg-line)}
 td.case small{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
 td.case small.sv{background:var(--c-sky);color:var(--c-primary)}
 td.case small.op{background:var(--c-yellow-soft);color:#7A5200}
+td.case .desc{margin:8px 0 0;padding-top:7px;border-top:1px solid var(--dg-line);font-size:13px;font-weight:400;line-height:1.45;color:var(--c-sub)}
 td.case em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--dg-muted-ink);margin-top:3px}
 .seg{display:inline-flex;gap:3px}
 .seg button{position:relative;width:31px;height:31px;border-radius:50%;border:1px solid var(--c-line);background:#fff;color:var(--c-sub);font:700 15px var(--font);cursor:pointer}
@@ -263,16 +264,16 @@ asp:["Gestión","Servicio"],
 leg:[["※","Puntajes: evaluación previa (propuesta) del equipo consultor; la emisión de certificados y la reducción de documentos requieren antes la identidad descentralizada (DID)"]],
 projL:"Proyecto",foot:"Estrategia para la mejora de la infraestructura, los servicios y la gobernanza del gobierno digital basado en IA en Colombia"}};
 const C=[
- [0,["PQRSD 민원 자동 분류ㆍ담당 배정","Clasificación y asignación automática de PQRSD"],[2,2,2,2,2,2,2],null],
- [0,["PQRSD 답변 초안ㆍ유사 사례 검색","Borrador de respuesta y búsqueda de casos similares de PQRSD"],[2,2,2,2,2,2,2],null],
- [1,["GOV.CO 대화형 안내ㆍ상담","Orientación y atención conversacional en GOV.CO"],[2,2,2,2,2,1,2],null],
- [1,["AIㆍGIS 맞춤형 서비스 이용ㆍ신청 지원","Apoyo personalizado al uso y a la solicitud de servicios con IA y SIG"],[2,1,2,1,2,1,2],["PoC 진행","PoC en curso"]],
- [0,["PDI(X-Road) 연계 지원","Apoyo a la vinculación a la PDI (X-Road)"],[1,2,1,1,2,1,2],null],
- [0,["시민 참여 의견 분석ㆍ요약","Análisis y resumen de opiniones de participación ciudadana"],[1,1,1,2,2,1,2],null],
- [1,["민원 처리 상태 자동 안내","Información automática del estado del trámite"],[2,1,1,0,1,1,2],null],
- [1,["시민디지털폴더 맞춤 알림ㆍ혜택 안내","Notificaciones personalizadas y orientación sobre beneficios en la Carpeta Ciudadana Digital"],[2,1,1,0,1,1,1],null],
- [1,["대화형 증명서 발급ㆍ조회 (DID 선행)","Emisión y consulta conversacional de certificados (requiere DID)"],[2,1,1,0,1,1,1],null],
- [0,["제출 서류 감축ㆍ인식 검증 지원 (DID 선행)","Reducción de documentos y apoyo a su reconocimiento y verificación (requiere DID)"],[1,1,0,0,2,1,1],null]
+ [0,["PQRSD 민원 자동 분류ㆍ담당 배정","Clasificación y asignación automática de PQRSD"],[2,2,2,2,2,2,2],null,["접수된 민원의 유형과 소관 부서를 AI가 추천하고, 담당자가 확정합니다.","La IA sugiere el tipo de PQRSD y la dependencia competente; el funcionario confirma la asignación."]],
+ [0,["PQRSD 답변 초안ㆍ유사 사례 검색","Borrador de respuesta y búsqueda de casos similares de PQRSD"],[2,2,2,2,2,2,2],null,["과거 답변과 규정을 찾아 답변 초안을 제시하고, 담당자가 수정·승인합니다.","La IA busca respuestas anteriores y normas y propone un borrador; el funcionario lo ajusta y aprueba."]],
+ [1,["GOV.CO 대화형 안내ㆍ상담","Orientación y atención conversacional en GOV.CO"],[2,2,2,2,2,1,2],null,["GOV.CO에서 시민의 질문에 공식 서비스·절차 정보로 답하는 대화형 안내입니다.","Asistente conversacional en GOV.CO que responde con información oficial de trámites y servicios."]],
+ [1,["AIㆍGIS 맞춤형 서비스 이용ㆍ신청 지원","Apoyo personalizado al uso y a la solicitud de servicios con IA y SIG"],[2,1,2,1,2,1,2],["PoC 진행","PoC en curso"],["시민이 말한 조건으로 서비스를 찾아 신청 화면에 연결하고, 온라인으로 안 되는 절차는 지도로 접수처를 안내합니다.","Encuentra el servicio según lo que describe el ciudadano, lo lleva a la página de solicitud y, si el trámite no es en línea, muestra los puntos de atención en el mapa."]],
+ [0,["PDI(X-Road) 연계 지원","Apoyo a la vinculación a la PDI (X-Road)"],[1,2,1,1,2,1,2],null,["기관이 PDI(X-Road)에 연계할 때 교환 서비스 목록·명세 확인 같은 준비 작업을 AI가 돕습니다.","La IA apoya a las entidades en la vinculación a la PDI (X-Road), por ejemplo, revisando el catálogo y las especificaciones de los servicios de intercambio."]],
+ [0,["시민 참여 의견 분석ㆍ요약","Análisis y resumen de opiniones de participación ciudadana"],[1,1,1,2,2,1,2],null,["의견수렴으로 들어온 시민 의견을 주제별로 분류·요약해 담당자에게 제공합니다.","Clasifica por tema y resume los aportes de las consultas ciudadanas para el equipo responsable."]],
+ [1,["민원 처리 상태 자동 안내","Información automática del estado del trámite"],[2,1,1,0,1,1,2],null,["민원의 처리 단계와 기한을 시민에게 자동으로 알려 줍니다. 기관 시스템 연계가 필요합니다.","Informa automáticamente al ciudadano la etapa y el plazo de su trámite. Requiere conexión con los sistemas de las entidades."]],
+ [1,["시민디지털폴더 맞춤 알림ㆍ혜택 안내","Notificaciones personalizadas y orientación sobre beneficios en la Carpeta Ciudadana Digital"],[2,1,1,0,1,1,1],null,["본인 동의를 받아 PDI 조회로 해당되는 알림과 혜택을 시민디지털폴더에서 안내합니다.","Con el consentimiento del ciudadano, avisa en la Carpeta Ciudadana Digital sobre alertas y beneficios que le aplican, consultando la PDI."]],
+ [1,["대화형 증명서 발급ㆍ조회 (DID 선행)","Emisión y consulta conversacional de certificados (requiere DID)"],[2,1,1,0,1,1,1],null,["대화 중 본인 인증을 거쳐 필요한 증명서 조회·발급으로 연결합니다. 기존 발급 절차는 그대로입니다.","Durante la conversación y tras la autenticación, conecta con la consulta y emisión del certificado. Se mantiene el procedimiento de emisión."]],
+ [0,["제출 서류 감축ㆍ인식 검증 지원 (DID 선행)","Reducción de documentos y apoyo a su reconocimiento y verificación (requiere DID)"],[1,1,0,0,2,1,1],null,["제출 서류를 PDI 조회로 대신하거나, 제출된 서류를 AI가 인식·검증하고 담당자가 확정합니다.","Sustituye documentos por consultas a la PDI o reconoce y verifica los documentos presentados; el funcionario confirma."]]
 ];
 const N=C.length,K=7,S=C.map(()=>Array(K).fill(null));
 const KEY='dgcc_poc2027_mintic_v2';
@@ -296,7 +297,7 @@ function table(){
   const t=T[L],x=X();
   const tip=(ko)=>L==='es'?` title="${esc(ko)}" data-tip`:'';
   $('hdr').innerHTML=t.hdr.slice(0,8).map((h,i)=>`<th class="${i?'':'l'}"${tip(T.ko.hdr[i])}>${esc(h)}</th>`).join('')+`<th class="pr"${tip(T.ko.totpr)}><i></i>${esc(t.totpr)}</th><th class="mn"${tip(T.ko.totmn)}><i></i>${esc(t.totmn)}</th>`;
-  $('rows').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td class="case"><span${L==='es'?` title="${esc(c[1][0])}" data-tip`:''}>${esc(c[1][x])}</span><br><small class="${c[0]?'sv':'op'}">${esc(t.asp[c[0]])}</small>${c[3]?`<em>${esc(c[3][x])}</em>`:''}</td>${c[2].map((r,k)=>`<td><div class="seg" role="group" aria-label="${esc(c[1][x])} — ${esc(t.hdr[k+1])}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" class="${v===r?'ref':''}" aria-pressed="${S[i][k]===v}">${v}</button>`).join('')}</div></td>`).join('')}<td class="tot pr">${sum(c[2])}</td><td class="tot mn"><span id="t${i}">–</span></td></tr>`).join('');
+  $('rows').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td class="case"><span${L==='es'?` title="${esc(c[1][0])}" data-tip`:''}>${esc(c[1][x])}</span><br><small class="${c[0]?'sv':'op'}">${esc(t.asp[c[0]])}</small>${c[3]?`<em>${esc(c[3][x])}</em>`:''}<p class="desc">${esc(c[4][x])}</p></td>${c[2].map((r,k)=>`<td><div class="seg" role="group" aria-label="${esc(c[1][x])} — ${esc(t.hdr[k+1])}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" class="${v===r?'ref':''}" aria-pressed="${S[i][k]===v}">${v}</button>`).join('')}</div></td>`).join('')}<td class="tot pr">${sum(c[2])}</td><td class="tot mn"><span id="t${i}">–</span></td></tr>`).join('');
   update();
 }
 function update(){
