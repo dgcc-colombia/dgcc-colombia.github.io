@@ -214,8 +214,7 @@ tr.lead td.case{background:var(--c-yellow-soft);box-shadow:inset 4px 0 0 var(--c
       <button type="button" class="pill" id="print" data-t="print"></button>
       <span class="msg" id="msg" role="status"></span>
       <span class="stat" id="stat" role="status"></span>
-      <span class="saved" id="saved"></span>
-      <span class="prog" id="prog"></span>
+            <span class="prog" id="prog"></span>
     </div>
     <div class="card">
       <div class="hd"><span class="fl" aria-hidden="true"><i></i><i></i><i></i></span><h3 data-t="cardh"></h3></div>
@@ -282,7 +281,7 @@ const IDRE=/^[\p{L}\p{N}_-]{2,32}$/u;
 let pending=null;
 let dirty=false,lastStat=null;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(v)&&v.length===C.length)v.forEach((r,i)=>r.forEach((x,k)=>{if(x===0||x===1||x===2)S[i][k]=x}))}catch(e){}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent=T[L].saved}catch(e){}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));0}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const sum=a=>a.reduce((x,y)=>x+(y??0),0);
