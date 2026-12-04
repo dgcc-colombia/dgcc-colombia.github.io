@@ -131,6 +131,8 @@ th[data-tip]{text-decoration:none}th[data-tip]>*:not(i),th[data-tip]{text-decora
 .idchip b{color:var(--c-primary);font-size:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .idchip small{font-size:13.5px;color:var(--dg-muted-ink)}
 .link{font:inherit;font-size:14px;font-weight:700;color:var(--c-blue);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 6px}
+.savebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.savebar .pill{font-size:15px;padding:11px 24px}
 .saved{font-size:13px;font-weight:600;color:var(--dg-muted-ink)}
 td.tot{font-size:26px;font-weight:700;color:var(--c-primary);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:84px}
 td.tot small{display:block;font-size:12px;font-weight:600;color:var(--dg-muted-ink);letter-spacing:0}
@@ -159,6 +161,7 @@ tr.lead td.case{background:var(--c-yellow-soft);box-shadow:inset 4px 0 0 var(--c
   .site-foot .ft-logos .sep{display:none}
 }
 @media print{
+  .savebar{display:none}
   th+th,td+td{border-left:1px solid #ccc}
   @page{size:A4 landscape;margin:10mm}
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -220,6 +223,7 @@ tr.lead td.case{background:var(--c-yellow-soft);box-shadow:inset 4px 0 0 var(--c
       <div class="hd"><span class="fl" aria-hidden="true"><i></i><i></i><i></i></span><h3 data-t="cardh"></h3></div>
       <div class="sx"><table><thead><tr id="hdr"></tr></thead><tbody id="rows"></tbody></table></div>
     </div>
+    <div class="savebar" id="savebar"><button type="button" class="pill solid save" id="save2" data-t="save"></button><span class="stat" id="stat2" role="status"></span></div>
     <div class="info" id="legend"></div>
     </div>
   </div></section>
@@ -308,7 +312,7 @@ function render(){
   for(const el of document.querySelectorAll('[data-t]')){const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v}
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===L);
   $('dlx').hidden=$('dlj').hidden=L!=='ko';
-  $('save').hidden=!/^https:\/\//.test(ENDPOINT);
+  $('save').hidden=!/^https:\/\//.test(ENDPOINT);$('savebar').hidden=$('save').hidden;
   showStat();
   $('olink').hidden=L!=='ko';
   $('facts').innerHTML=t.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
@@ -352,18 +356,19 @@ $('dlx').addEventListener('click',()=>{
   const csv='﻿'+[...meta,head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
   save(`PoC2027_evaluacion_${st.f}.csv`,csv,'text/csv;charset=utf-8');
 });
-function showStat(){const t=T[L];if(dirty&&lastStat!==null){$('stat').textContent=t.dirty;return}if(lastStat===null){$('stat').textContent='';return}$('stat').textContent=lastStat==='err'?t.saveerr:t.savedn(lastStat)}
+function setStat(x){$('stat').textContent=x;$('stat2').textContent=x}
+function showStat(){const t=T[L];if(dirty&&lastStat!==null){setStat(t.dirty);return}if(lastStat===null){setStat('');return}setStat(lastStat==='err'?t.saveerr:t.savedn(lastStat))}
 $('save').addEventListener('click',async()=>{
   const t=T[L],b=$('save');
-  if(!S.some(r=>r.some(v=>v!==null))){$('stat').textContent=t.saveempty;return}
-  b.disabled=true;b.textContent=t.saving;
+  if(!S.some(r=>r.some(v=>v!==null))){setStat(t.saveempty);return}
+  b.disabled=true;b.textContent=t.saving;$('save2').disabled=true;$('save2').textContent=t.saving;
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:ID,session:SESSION,lang:L,scores:S})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'error');
     dirty=false;lastStat=j.n;
   }catch(e){lastStat='err'}
-  b.disabled=false;b.textContent=T[L].save;showStat();
+  b.disabled=false;b.textContent=T[L].save;$('save2').disabled=false;$('save2').textContent=T[L].save;showStat();
 });
 function showWork(){const on=!!ID||!ONLINE;$('work').hidden=!on;$('idshow').textContent=ID;document.querySelector('.idchip').hidden=!ONLINE}
 function startWith(id,scores){
@@ -372,6 +377,7 @@ function startWith(id,scores){
   dirty=false;lastStat=null;
   table();showStat();showWork();
 }
+$('save2').addEventListener('click',()=>$('save').click());
 render();
 const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newId=()=>{const a=new Uint32Array(5);(crypto.getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*1e9));return [...a].map(v=>ABC[v%ABC.length]).join('')};
