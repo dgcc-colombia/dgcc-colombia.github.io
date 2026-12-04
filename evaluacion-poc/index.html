@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -114,6 +114,7 @@ td.tot.pr{color:#7A5200;font-size:20px}
 th.pr{color:#7A5200}th.pr i,th.mn i{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 4px}
 th.pr i{background:var(--c-yellow)}th.mn i{background:var(--c-primary)}
 [hidden]{display:none!important}
+td.case .desc[data-tip]{text-decoration:none}
 [data-tip]{cursor:help;text-decoration:underline dotted 1px;text-underline-offset:3px}
 th[data-tip]{text-decoration:none}th[data-tip]>*:not(i),th[data-tip]{text-decoration:underline dotted 1px;text-underline-offset:3px}
 .olink{margin-top:18px;padding:12px 16px;background:var(--c-sky);border-radius:var(--dg-radius-sm);font-size:15px;font-weight:600;color:var(--c-primary);max-width:60ch}
@@ -185,8 +186,8 @@ tr.lead td.case{background:var(--c-yellow-soft);box-shadow:inset 4px 0 0 var(--c
 <nav class="nav"><div class="wrap">
   <span class="brand" data-t="brand"></span>
   <div class="lang" role="group" aria-label="Idioma">
-    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-    <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    <button type="button" data-lang="es" aria-pressed="true">Español</button>
+    <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
   </div>
 </div></nav>
 
@@ -291,13 +292,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const sum=a=>a.reduce((x,y)=>x+(y??0),0);
 const full=i=>S[i].every(v=>v!==null);
-let L='ko',arm=false;
+let L='es',arm=false;
 const X=()=>L==='ko'?0:1;
 function table(){
   const t=T[L],x=X();
-  const tip=(ko)=>L==='es'?` title="${esc(ko)}" data-tip`:'';
-  $('hdr').innerHTML=t.hdr.slice(0,8).map((h,i)=>`<th class="${i?'':'l'}"${tip(T.ko.hdr[i])}>${esc(h)}</th>`).join('')+`<th class="pr"${tip(T.ko.totpr)}><i></i>${esc(t.totpr)}</th><th class="mn"${tip(T.ko.totmn)}><i></i>${esc(t.totmn)}</th>`;
-  $('rows').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td class="case"><span${L==='es'?` title="${esc(c[1][0])}" data-tip`:''}>${esc(c[1][x])}</span><br><small class="${c[0]?'sv':'op'}">${esc(t.asp[c[0]])}</small>${c[3]?`<em>${esc(c[3][x])}</em>`:''}<p class="desc">${esc(c[4][x])}</p></td>${c[2].map((r,k)=>`<td><div class="seg" role="group" aria-label="${esc(c[1][x])} — ${esc(t.hdr[k+1])}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" class="${v===r?'ref':''}" aria-pressed="${S[i][k]===v}">${v}</button>`).join('')}</div></td>`).join('')}<td class="tot pr">${sum(c[2])}</td><td class="tot mn"><span id="t${i}">–</span></td></tr>`).join('');
+  const ot=()=>L==='es'?T.ko:T.es;
+  const tip=(v)=>` title="${esc(v)}" data-tip`;
+  $('hdr').innerHTML=t.hdr.slice(0,8).map((h,i)=>`<th class="${i?'':'l'}"${tip(ot().hdr[i])}>${esc(h)}</th>`).join('')+`<th class="pr"${tip(ot().totpr)}><i></i>${esc(t.totpr)}</th><th class="mn"${tip(ot().totmn)}><i></i>${esc(t.totmn)}</th>`;
+  $('rows').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td class="case"><span title="${esc(c[1][1-x])}" data-tip>${esc(c[1][x])}</span><br><small class="${c[0]?'sv':'op'}">${esc(t.asp[c[0]])}</small>${c[3]?`<em>${esc(c[3][x])}</em>`:''}<p class="desc" title="${esc(c[4][1-x])}" data-tip>${esc(c[4][x])}</p></td>${c[2].map((r,k)=>`<td><div class="seg" role="group" aria-label="${esc(c[1][x])} — ${esc(t.hdr[k+1])}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" class="${v===r?'ref':''}" aria-pressed="${S[i][k]===v}">${v}</button>`).join('')}</div></td>`).join('')}<td class="tot pr">${sum(c[2])}</td><td class="tot mn"><span id="t${i}">–</span></td></tr>`).join('');
   update();
 }
 function update(){
