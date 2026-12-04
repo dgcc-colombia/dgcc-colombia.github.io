@@ -281,13 +281,12 @@ const KEY='dgcc_poc2027_mintic_v2';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbwitmaAS6uZAz9QN-76F-beFKQpmDcFhuuEmo-g-IbmG_ZCcuVBu5d_0SFcRAG1a6QxbQ/exec';
 const rid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12));
 let SESSION='',ID='';
-try{SESSION=localStorage.getItem('dgcc_poc2027_session')||'';if(!SESSION){SESSION=rid();localStorage.setItem('dgcc_poc2027_session',SESSION)}ID=localStorage.getItem('dgcc_poc2027_id')||''}catch(e){SESSION=SESSION||rid()}
+try{SESSION=localStorage.getItem('dgcc_poc2027_session')||'';if(!SESSION){SESSION=rid();localStorage.setItem('dgcc_poc2027_session',SESSION)}try{localStorage.removeItem('dgcc_poc2027_id');localStorage.removeItem('dgcc_poc2027_mintic_v1');localStorage.removeItem('dgcc_poc2027_mintic_v2')}catch(e){}}catch(e){SESSION=SESSION||rid()}
 const ONLINE=/^https:\/\//.test(ENDPOINT);
 const IDRE=/^[\p{L}\p{N}_-]{2,32}$/u;
 let pending=null;
 let dirty=false,lastStat=null;
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(v)&&v.length===C.length)v.forEach((r,i)=>r.forEach((x,k)=>{if(x===0||x===1||x===2)S[i][k]=x}))}catch(e){}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));0}catch(e){}};
+const persist=()=>{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const sum=a=>a.reduce((x,y)=>x+(y??0),0);
@@ -375,7 +374,7 @@ $('save').addEventListener('click',async()=>{
 });
 function showWork(){const on=!!ID||!ONLINE;$('work').hidden=!on;$('idshow').textContent=ID;document.querySelector('.idchip').hidden=!ONLINE}
 function startWith(id,scores){
-  ID=id;try{localStorage.setItem('dgcc_poc2027_id',ID)}catch(e){}
+  ID=id;
   S.forEach((r,i)=>r.forEach((v,k)=>S[i][k]=scores?scores[i][k]:null));
   dirty=false;lastStat=null;
   table();showStat();showWork();
@@ -394,7 +393,7 @@ async function issue(){
   }
   st.hidden=true;startWith(id,null);
 }
-if(ONLINE&&!ID){S.forEach(r=>r.fill(null));table();issue()}
+if(ONLINE){issue()}
 showWork();
 }
 </script>
