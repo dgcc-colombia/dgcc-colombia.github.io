@@ -267,7 +267,7 @@ function table(){
   const t=T[L],x=X();
   const tip=(ko)=>L==='es'?` title="${esc(ko)}" data-tip`:'';
   $('hdr').innerHTML=t.hdr.slice(0,8).map((h,i)=>`<th class="${i?'':'l'}"${tip(T.ko.hdr[i])}>${esc(h)}</th>`).join('')+`<th class="pr"${tip(T.ko.totpr)}><i></i>${esc(t.totpr)}</th><th class="mn"${tip(T.ko.totmn)}><i></i>${esc(t.totmn)}</th>`;
-  $('rows').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td class="case">${esc(c[1][x])}<br><small class="${c[0]?'sv':'op'}">${esc(t.asp[c[0]])}</small>${c[3]?`<em>${esc(c[3][x])}</em>`:''}</td>${c[2].map((r,k)=>`<td><div class="seg" role="group" aria-label="${esc(c[1][x])} — ${esc(t.hdr[k+1])}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" class="${v===r?'ref':''}" aria-pressed="${S[i][k]===v}">${v}</button>`).join('')}</div></td>`).join('')}<td class="tot pr">${sum(c[2])}</td><td class="tot mn"><span id="t${i}">–</span></td></tr>`).join('');
+  $('rows').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td class="case"><span${L==='es'?` title="${esc(c[1][0])}" data-tip`:''}>${esc(c[1][x])}</span><br><small class="${c[0]?'sv':'op'}">${esc(t.asp[c[0]])}</small>${c[3]?`<em>${esc(c[3][x])}</em>`:''}</td>${c[2].map((r,k)=>`<td><div class="seg" role="group" aria-label="${esc(c[1][x])} — ${esc(t.hdr[k+1])}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" class="${v===r?'ref':''}" aria-pressed="${S[i][k]===v}">${v}</button>`).join('')}</div></td>`).join('')}<td class="tot pr">${sum(c[2])}</td><td class="tot mn"><span id="t${i}">–</span></td></tr>`).join('');
   update();
 }
 function update(){
