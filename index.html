@@ -283,8 +283,8 @@ body{background:var(--dg-bg)}
       <a data-go="sec-survey" data-t="n5" tabindex="0" role="link"></a>
       <a data-go="sec-contact" data-t="n4" tabindex="0" role="link" class="opt-contact"></a>
       <div class="lang" role="group" aria-label="Idioma">
-        <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-        <button type="button" data-lang="es" aria-pressed="false">Español</button>
+        <button type="button" data-lang="es" aria-pressed="true">Español</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
       </div>
     </div>
   </div>
@@ -415,7 +415,7 @@ var L=[
 ];
 var MINOR={reg:"08:30 – 09:00",open:"09:00 – 09:10",lunch:["12:15 – 13:15","12:15 – 13:15","12:15 – 13:30"],end:"16:30 – 17:00",close3:"11:45 – 12:15"};
 var BRK={"0am":"10:30 – 10:45","0pm":"14:45 – 15:00","1am":"10:30 – 10:45","1pm":"14:45 – 15:00","2am":"10:30 – 10:45"};
-var KEY="capacitacion-d-lang",lang="ko";
+var KEY="capacitacion-d-lang-es",lang="es";
 var DAYS=["2026-12-09","2026-12-10","2026-12-11"];
 function dayIdx(){var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1],d=q;
   if(!d){try{d=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){d="";}}
